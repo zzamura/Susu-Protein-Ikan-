@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Susu Protein Ikan | Inovasi Nutrisi Masa Depan</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+    <!-- Icons & Animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #fcfaf5;
+            --primary: #0a2540;
+            --accent: #007aff;
+            --text-main: #1d1d1f;
+            --text-light: #86868b;
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(255, 255, 255, 0.3);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: #d1d1d6; border-radius: 10px; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 30px; }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at top right, rgba(0, 122, 255, 0.05), transparent),
+                        radial-gradient(circle at bottom left, rgba(10, 37, 64, 0.05), transparent);
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 7vw, 5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            color: var(--primary);
+            margin-bottom: 25px;
+        }
+
+        .hero-content h1 span {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-weight: 500;
+            color: var(--accent);
+        }
+
+        .hero-p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 750px;
+            margin: 0 auto 40px;
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            color: var(--text-light);
+            font-size: 1.5rem;
+        }
+
+        /* --- Section Styling --- */
+        section { padding: 100px 0; }
+        .section-tag {
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.8rem;
+            display: block;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .section-title {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--primary);
+            letter-spacing: -1px;
+        }
+
+        /* --- Dashboard Cards --- */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 35px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.03);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.07);
+            border-color: var(--accent);
+        }
+
+        .kpi-num { font-size: 3.5rem; font-weight: 800; color: var(--primary); display: block; }
+        .kpi-label { font-size: 0.85rem; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- Horizontal Bar Chart --- */
+        .chart-box { margin-top: 25px; }
+        .bar-group { margin-bottom: 20px; }
+        .bar-header { display: flex; justify-content: space-between; margin-bottom: 8px; font-weight: 700; font-size: 0.95rem; }
+        .bar-rail { height: 10px; background: #eeeef2; border-radius: 20px; overflow: hidden; }
+        .bar-fill { height: 100%; border-radius: 20px; width: 0; transition: width 2s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+        /* --- Analysis Grid --- */
+        .analysis-item {
+            display: flex; gap: 20px; margin-bottom: 25px; align-items: flex-start;
+        }
+        .icon-circle {
+            min-width: 50px; height: 50px; background: #007aff15; color: var(--accent);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+        }
+
+        /* --- Call to Action --- */
+        .cta {
+            background: var(--primary);
+            border-radius: 50px;
+            padding: 80px 40px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta h2 { font-size: 3rem; margin-bottom: 25px; color: white; }
+        .btn {
+            background: var(--accent);
+            color: white; padding: 18px 45px; border-radius: 100px;
+            text-decoration: none; font-weight: 700; display: inline-block;
+            transition: 0.3s;
+        }
+        .btn:hover { background: #0056b3; transform: scale(1.05); }
+
+        /* --- Layout Utilities --- */
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0) translateX(-50%);}
+            40% {transform: translateY(-10px) translateX(-50%);}
+        }
+
+        .col-4 { grid-column: span 4; }
+        .col-8 { grid-column: span 8; }
+        .col-6 { grid-column: span 6; }
+        .col-12 { grid-column: span 12; }
+
+        @media (max-width: 968px) {
+            .col-4, .col-8, .col-6 { grid-column: span 12; }
+            .hero-content h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container hero-content" data-aos="fade-up" data-aos-duration="1200">
+            <span class="section-tag">Produk Kami</span>
+            <h1>Susu <span>Protein Ikan</span></h1>
+            <p class="hero-p">Inovasi minuman tinggi nutrisi yang menjawab keraguanmu. Kami merangkum suara teman-teman tentang kebiasaan sehat dan ide keren menciptakan protein berkualitas tanpa bau amis.</p>
+            <a href="#summary" class="btn">Intip Hasil Riset Produk</a>
+        </div>
+        <div class="scroll-down"><i class="fa-solid fa-chevron-down"></i></div>
+    </section>
+
+    <!-- SUMMARY SECTION -->
+    <section id="summary">
+        <div class="container">
+            <span class="section-tag" data-aos="fade-up">Siapa Saja Respondennya?</span>
+            <h2 class="section-title" data-aos="fade-up">Profil <span>Target Konsumen</span></h2>
+            
+            <div class="dashboard-grid">
+                <div class="card col-4" data-aos="fade-up" data-aos-delay="100">
+                    <span class="kpi-num">92.9%</span>
+                    <span class="kpi-label">Usia 15-22 Tahun (Pelajar)</span>
+                    <p style="font-size: 0.8rem; margin-top: 10px; color: var(--text-light);">Aktivitas utama: Sekolah & Kuliah</p>
+                </div>
+                <div class="card col-4" data-aos="fade-up" data-aos-delay="200">
+                    <span class="kpi-num">68%</span>
+                    <span class="kpi-label">Laki-Laki</span>
+                </div>
+                <div class="card col-4" data-aos="fade-up" data-aos-delay="300">
+                    <span class="kpi-num">32%</span>
+                    <span class="kpi-label">Perempuan</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEEP DIVE SECTION -->
+    <section style="background: #f2f2f7;">
+        <div class="container">
+            <span class="section-tag" data-aos="fade-up">Gaya Hidup & Protein</span>
+            <h2 class="section-title" data-aos="fade-up">Cukup Nggak Sih <span>Proteinmu?</span></h2>
+            
+            <div class="dashboard-grid">
+                <!-- Awareness -->
+                <div class="card col-6" data-aos="fade-right">
+                    <h3 style="margin-bottom: 20px;">Asupan Protein Harian</h3>
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                        <div style="background: #007aff15; padding: 15px; border-radius: 20px; flex: 1; text-align: center;">
+                            <span style="font-size: 2rem; font-weight: 800; color: var(--accent);">35.7%</span>
+                            <p style="font-size: 0.8rem;">Merasa Cukup</p>
+                        </div>
+                        <div style="background: #f1f5f9; padding: 15px; border-radius: 20px; flex: 1; text-align: center;">
+                            <span style="font-size: 2rem; font-weight: 800; color: var(--primary);">64.3%</span>
+                            <p style="font-size: 0.8rem;">Kurang / Ragu</p>
+                        </div>
+                    </div>
+                    <p style="margin-top: 25px; color: var(--text-light);">
+                        <b>Kekhawatiran utama:</b> Kesehatan jangka panjang, pertumbuhan tinggi badan, dan daya tahan tubuh.
+                    </p>
+                </div>
+
+                <!-- Milk Habit -->
+                <div class="card col-6" data-aos="fade-left">
+                    <h3 style="margin-bottom: 20px;">Kebiasaan Minum Susu</h3>
+                    <p style="color: var(--text-light); margin-bottom: 15px;">Kenapa ada yang nggak rutin minum susu?</p>
+                    <div class="chart-box" style="margin-top: 0;">
+                        <div class="bar-group">
+                            <div class="bar-header"><span>Harganya Mahal</span><span>35%</span></div>
+                            <div class="bar-rail"><div class="bar-fill" style="background: var(--accent);" data-width="35%"></div></div>
+                        </div>
+                        <div class="bar-group">
+                            <div class="bar-header"><span>Perut Kembung (Laktosa)</span><span>25%</span></div>
+                            <div class="bar-rail"><div class="bar-fill" style="background: var(--primary);" data-width="25%"></div></div>
+                        </div>
+                        <div class="bar-group">
+                            <div class="bar-header"><span>Kurang Suka Rasanya</span><span>20%</span></div>
+                            <div class="bar-rail"><div class="bar-fill" style="background: #d1d1d6;" data-width="20%"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INNOVATION SECTION -->
+    <section>
+        <div class="container">
+            <span class="section-tag" data-aos="fade-up">Solusi Produk</span>
+            <h2 class="section-title" data-aos="fade-up">Mengapa <span>Susu Protein Ikan?</span></h2>
+            
+            <div class="dashboard-grid">
+                <div class="card col-8" data-aos="fade-right">
+                    <h3>Varian Rasa Terfavorit</h3>
+                    <p style="color: var(--text-light); margin-bottom: 25px;">Susu Protein Ikan hadir dengan rasa yang paling disukai untuk menjamin kelezatan tanpa amis:</p>
+                    <div class="chart-box">
+                        <div class="bar-group">
+                            <div class="bar-header"><span>Cokelat Klasik</span><span>53.5%</span></div>
+                            <div class="bar-rail"><div class="bar-fill" style="background: #3d2b1f;" data-width="53.5%"></div></div>
+                        </div>
+                        <div class="bar-group">
+                            <div class="bar-header"><span>Vanila Sejuk</span><span>21.4%</span></div>
+                            <div class="bar-rail"><div class="bar-fill" style="background: #e5d3b3;" data-width="21.4%"></div></div>
+                        </div>
+                        <div class="bar-group">
+                            <div class="bar-header"><span>Stroberi Manis</span><span>17.8%</span></div>
+                            <div class="bar-rail"><div class="bar-fill" style="background: #ff4d6d;" data-width="17.8%"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card col-4" data-aos="fade-left" style="background: var(--primary); color: white;">
+                    <h3 style="color: var(--accent); margin-bottom: 15px;">Minat Mencoba</h3>
+                    <span class="kpi-num" style="color: white;">96.4%</span>
+                    <p style="font-size: 1.1rem; font-weight: 600;">Bersedia Mencoba!</p>
+                    <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.8; font-style: italic;">
+                        "Asal rasanya enak dan BENERAN nggak amis, Susu Protein Ikan pasti jadi pilihan."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEEDBACK SECTION -->
+    <section style="background: #fdfbf7;">
+        <div class="container">
+            <span class="section-tag">Value Proposition</span>
+            <h2 class="section-title">Kenapa Harus <span>Susu Protein Ikan?</span></h2>
+            
+            <div class="dashboard-grid">
+                <div class="card col-6" data-aos="zoom-in">
+                    <div class="analysis-item">
+                        <div class="icon-circle"><i class="fa-solid fa-star"></i></div>
+                        <div>
+                            <h4>Manfaat Utama</h4>
+                            <p style="color: var(--text-light);">Mendukung <b>pertumbuhan tinggi badan</b>, membantu <b>pembentukan otot</b>, serta meningkatkan <b>fokus belajar</b> berkat kandungan Omega-3 alami.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card col-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="analysis-item">
+                        <div class="icon-circle"><i class="fa-solid fa-check-double"></i></div>
+                        <div>
+                            <h4>Kualitas Terjamin</h4>
+                            <p style="color: var(--text-light);">Diproses dengan teknologi tinggi agar <b>bebas bau amis</b>, higienis, dan dikemas secara modern untuk gaya hidup aktifmu.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONCLUSION -->
+    <section>
+        <div class="container">
+            <div class="cta" data-aos="flip-up">
+                <h2>Siap Merasakan Inovasinya?</h2>
+                <p style="font-size: 1.2rem; opacity: 0.8; margin-bottom: 40px;"><b>Susu Protein Ikan</b> hadir sebagai solusi protein harian yang lezat, terjangkau, dan tinggi manfaat bagi teman-teman semua.</p>
+                <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                    <a href="#" class="btn">Dukung Produk Kami</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding: 50px 0; text-align: center; border-top: 1px solid #e5e5ea;">
+        <p style="color: var(--text-light); font-size: 0.85rem;">&copy; 2024 Susu Protein Ikan | Marine Innovation Lab.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: false });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const bars = entry.target.querySelectorAll('.bar-fill');
+                    bars.forEach(bar => {
+                        bar.style.width = bar.getAttribute('data-width');
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.chart-box').forEach(box => observer.observe(box));
+    </script>
+</body>
+</html>
